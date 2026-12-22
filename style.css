@@ -1,0 +1,43 @@
+body {
+    background-color: black;
+    color: white;
+    align-items: center;
+    align-content: center;
+}
+
+header {
+    text-align: right;
+    margin-right: 200px;
+    margin-top: -600px;
+    font-size: 50px;
+    transition: all 0.3s ease-in-out;
+}
+
+header:hover {
+    scale:1.2;
+    rotate:10deg;
+}
+
+#file {
+    transition: all 0.3s ease-in-out;
+}
+
+#file:hover {
+    scale:1.1;
+}
+
+.tenor-gif-embed {
+    position:absolute;
+    top:-1000px;
+    left:400px;
+    scale:0.1;
+}
+.line1 {
+    position:absolute;
+    top:60px;
+}
+
+.line2 {
+    position:absolute;
+    top:80px;
+}

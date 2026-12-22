@@ -3,12 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <title>Audio Visualizer</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <input type="file" id="file" accept="audio/*">
     <audio id="audio" controls></audio>
     <canvas id="canvas" width="1400" height="600"></canvas>
-
+    <header>My Audio Visualizer</header>
+    <p class="line1"> WARNING This contains bright flashing colors if you have epilepsy</p>
+    <p class="line2"> DO NOT continue, you have been warned</p>
+    <div class="tenor-gif-embed" data-postid="14511143306709605015" data-share-method="host" data-aspect-ratio="0.605839" data-width="100%"><a href="https://tenor.com/view/dance-gif-14511143306709605015">Dance GIF</a>from <a href="https://tenor.com/search/dance-gifs">Dance GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
     <script>
         const file = document.getElementById("file"); // file uploader
         const audio = document.getElementById("audio"); // you play audio through this
@@ -46,9 +50,10 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
 
             const barWidth = canvas.width / data.length; // define a bar width
-            ctx.fillStyle="blue"
+            ctx.fillStyle="white"
             for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
-                const height = (data[i]/255*canvas.height);
+                const height = (data[i]/210*canvas.height);
+                ctx.fillStyle = `hsl(${i / Math.random() * Math.random() * 5}, 80%, 60%)`;
 
             ctx.fillRect(
                 i * barWidth,
@@ -56,6 +61,7 @@
                 barWidth,
                 height
             ); // create one bar!
+            
             fftSize: analyzer.smoothingTimeConstant = 0.85;
         }
         requestAnimationFrame(draw);
